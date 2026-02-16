@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:15
+    container_name: brain_db
+    restart: always
+    environment:
+      POSTGRES_USER: brainuser
+      POSTGRES_PASSWORD: brainpass
+      POSTGRES_DB: braindb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4:7
+    container_name: brain_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@brain.com
+      PGADMIN_DEFAULT_PASSWORD: adminpass
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
